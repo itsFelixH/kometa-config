@@ -23,12 +23,7 @@ templates:
 
 collections:
 
-  # NOTE: collection names are ASCII-only on purpose. Plex 1.41.4 cannot remove
-  # items from a collection whose name contains emoji (silent no-op on the
-  # collection[].tag.tag-= edit), so such collections would only ever grow.
-  # See scripts/docs/kometa-plex-emoji-collection-removal-bug.md.
-
-  ### 01 NEW (watchable now)
+  ### 01 ADDED
 
   New Episodes:
     smart_filter:
@@ -42,7 +37,7 @@ collections:
     url_poster: https://theposterdb.com/api/assets/213602
     summary: Shows with fresh episodes added in the last 3 months.
     collection_mode: hide
-    sort_title: "+03_02_newepisodes"
+    sort_title: "+01_01_newepisodes"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -64,7 +59,7 @@ collections:
     visible_home: true
     visible_shared: true
 
-  ### 02 DISCOVER
+  ### 02 RECOMMENDED
 
   Most Watched This Week:
     tmdb_trending_weekly: 30
@@ -93,11 +88,13 @@ collections:
     builder_level: show
     summary: Can't decide? Here are 20 random well-rated picks you haven't seen yet. Refreshes daily.
     collection_mode: hide
-    sort_title: "+03_03_whatshould"
+    sort_title: "+02_02_whatshould"
     visible_library: true
     visible_home: true
     visible_shared: true
     schedule: daily
+
+  ### 03 DISCOVER
 
   Binge-Worthy:
     smart_filter:
@@ -110,7 +107,7 @@ collections:
     builder_level: show
     summary: Highly rated shows worth watching from start to finish. Your next obsession awaits.
     collection_mode: hide
-    sort_title: "+03_04_bingeworthy"
+    sort_title: "+03_01_bingeworthy"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -126,7 +123,7 @@ collections:
     builder_level: show
     summary: Shows with episodes under 35 minutes. Perfect for lunch breaks or before bed.
     collection_mode: hide
-    sort_title: "+03_06_shortepisodes"
+    sort_title: "+03_02_shortepisodes"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -143,14 +140,11 @@ collections:
     builder_level: show
     summary: Shows you've started but haven't finished. Time to catch up.
     collection_mode: hide
-    sort_title: "+03_05_catchup"
+    sort_title: "+03_03_catchup"
     visible_library: true
     visible_home: true
     visible_shared: true
 
-  ### 03 COMING SOON (not yet available)
-  #    Coming Soon is defined by UMTK (~/UMTK/config/config.yml);
-  #    Upcoming Seasons and Returning Shows by TSSK (~/UMTK/config/tssk_config.yml).
   ### 04 PRESTIGE
 
   Best of the 2020s:
@@ -348,7 +342,6 @@ collections:
     item_label: miniserie
     schedule: weekly(sunday)
 
-
   ### PERSONAL
 
   # Caro's List:
@@ -365,7 +358,6 @@ collections:
   #   sort_title: "+11_01_caroslist"
   #   visible_library: true
   #   schedule: weekly(sunday)
-
 
   ### 08 FRANCHISES
 
