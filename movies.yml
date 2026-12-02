@@ -74,7 +74,7 @@ collections:
     summary: The most popular and trending movies this week across TMDb and IMDb.
     collection_mode: hide
     collection_order: random
-    sort_title: "+02_02_mostwatched"
+    sort_title: "+02_01_mostwatched"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -89,7 +89,7 @@ collections:
       limit: 20
     summary: Can't decide? Here are 20 random well-rated picks you haven't seen yet. Refreshes daily.
     collection_mode: hide
-    sort_title: "+02_01_whatshould"
+    sort_title: "+02_02_whatshould"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -106,7 +106,7 @@ collections:
       limit: 30
     summary: Short films under 95 minutes. Perfect for a quick watch before bed.
     collection_mode: hide
-    sort_title: "+02_05_latenight"
+    sort_title: "+03_04_latenight"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -123,7 +123,7 @@ collections:
       limit: 30
     summary: Big budget action and adventure. Grab some popcorn.
     collection_mode: hide
-    sort_title: "+02_03_blockbusters"
+    sort_title: "+03_02_blockbusters"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -141,7 +141,7 @@ collections:
       limit: 20
     summary: Well-rated romance and drama under 2.5 hours. Set the mood.
     collection_mode: hide
-    sort_title: "+02_04_datenight"
+    sort_title: "+03_03_datenight"
     visible_library: true
     visible_home: true
     visible_shared: true
