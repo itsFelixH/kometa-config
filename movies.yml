@@ -13,7 +13,7 @@ templates:
     tmdb_collection_details: <<collection>>
     tmdb_list: <<list>>
     tmdb_movie: <<movies>>
-    sort_title: "+10_01_<<collection_name>>"
+    sort_title: "+08_01_<<collection_name>>"
     collection_mode: hide
     collection_order: release
     schedule: weekly(sunday)
@@ -29,7 +29,7 @@ collections:
   # collection[].tag.tag-= edit), so such collections would only ever grow.
   # See scripts/docs/kometa-plex-emoji-collection-removal-bug.md.
 
-  ### ADDED
+  ### 01 NEW (watchable now)
 
   New Movies:
     smart_filter:
@@ -42,7 +42,7 @@ collections:
     url_poster: https://theposterdb.com/api/assets/407033
     summary: New releases added in the last 3 months.
     collection_mode: hide
-    sort_title: "+01_02_newmovies"
+    sort_title: "+01_01_newmovies"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -58,12 +58,12 @@ collections:
     url_poster: https://theposterdb.com/api/assets/407034
     summary: Older movies recently added to the library.
     collection_mode: hide
-    sort_title: "+01_03_olderadded"
+    sort_title: "+01_02_olderadded"
     visible_library: true
     visible_home: true
     visible_shared: true
 
-  ### RECOMMENDED
+  ### 02 DISCOVER
 
   Most Watched This Week:
     tmdb_trending_weekly: 30
@@ -74,7 +74,7 @@ collections:
     summary: The most popular and trending movies this week across TMDb and IMDb.
     collection_mode: hide
     collection_order: random
-    sort_title: "+02_01_mostwatched"
+    sort_title: "+02_02_mostwatched"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -89,7 +89,7 @@ collections:
       limit: 20
     summary: Can't decide? Here are 20 random well-rated picks you haven't seen yet. Refreshes daily.
     collection_mode: hide
-    sort_title: "+02_02_whatshould"
+    sort_title: "+02_01_whatshould"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -147,21 +147,11 @@ collections:
     visible_shared: true
     schedule: weekly(friday)
 
-  ### TOP
 
-  Oscar Winners:
-    imdb_list: https://www.imdb.com/list/ls062667125/
-    filters:
-      label.not: Coming Soon
-    url_poster: https://theposterdb.com/api/assets/396725
-    summary: Every Academy Award winner for Best Picture.
-    collection_mode: hide
-    collection_order: custom
-    sort_title: "+03_01_oscars"
-    visible_library: true
-    schedule: weekly(sunday)
-
-  ### DECADES
+  ### 03 COMING SOON (not yet available)
+  #    Coming Soon is defined by UMTK (~/UMTK/config/config.yml);
+  #    Upcoming Seasons and Returning Shows by TSSK (~/UMTK/config/tssk_config.yml).
+  ### 04 PRESTIGE
 
   Best of the 2020s:
     imdb_search:
@@ -178,8 +168,8 @@ collections:
     collection_order: custom
     sort_title: "+04_01_best2020"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     limit: 50
     filters:
       label.not: Coming Soon
@@ -200,14 +190,28 @@ collections:
     collection_order: custom
     sort_title: "+04_02_best2010"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     limit: 50
     filters:
       label.not: Coming Soon
     schedule: weekly(sunday)
 
-  ### MOOD
+  Oscar Winners:
+    imdb_list: https://www.imdb.com/list/ls062667125/
+    filters:
+      label.not: Coming Soon
+    url_poster: https://theposterdb.com/api/assets/396725
+    summary: Every Academy Award winner for Best Picture.
+    collection_mode: hide
+    visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: custom
+    sort_title: "+04_03_oscars"
+    schedule: weekly(sunday)
+
+  ### 05 MOOD & GENRE
 
   Mind-Bending:
     smart_filter:
@@ -222,8 +226,8 @@ collections:
     collection_mode: hide
     sort_title: "+05_01_mindbending"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(wednesday)
 
   Easy Watching:
@@ -239,8 +243,8 @@ collections:
     collection_mode: hide
     sort_title: "+05_02_easywatching"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: daily
 
   In the Feels:
@@ -256,11 +260,10 @@ collections:
     collection_mode: hide
     sort_title: "+05_03_inthefeels"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
-  ### GENRE
 
   Documentary:
     plex_search:
@@ -273,9 +276,11 @@ collections:
     url_poster: https://theposterdb.com/api/assets/224334
     summary: Non-fiction films. True stories, nature, history, and more.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+06_01_documentary"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+05_04_documentary"
     schedule: weekly(sunday)
 
   Animation:
@@ -286,12 +291,14 @@ collections:
     url_poster: https://theposterdb.com/api/assets/224330
     summary: Animated feature films for all ages.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+06_02_animation"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+05_05_animation"
     schedule: weekly(sunday)
 
-  ### LANGUAGES
+  ### 06 LANGUAGES
 
   Español:
     plex_search:
@@ -301,9 +308,11 @@ collections:
     url_poster: https://theposterdb.com/api/assets/217291
     summary: Movies with Spanish audio available.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+07_01_spanish"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+06_01_spanish"
     schedule: weekly(sunday)
   
   Deutsch:
@@ -314,12 +323,14 @@ collections:
     url_poster: https://theposterdb.com/api/assets/217255
     summary: Movies with German audio available.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+07_02_german"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+06_02_german"
     schedule: weekly(sunday)
 
-  ### STUDIOS
+  ### 07 STUDIOS
 
   A24:
     tmdb_company: 41077
@@ -328,9 +339,11 @@ collections:
     url_poster: https://theposterdb.com/api/assets/49079
     summary: Films from A24. Indie, arthouse, and everything in between.
     collection_mode: hide
-    collection_order: release
-    sort_title: "+08_01_a24"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: release
+    sort_title: "+07_01_a24"
     schedule: weekly(sunday)
 
   Apple TV+:
@@ -342,10 +355,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168823
     summary: Apple TV+ originals and exclusives.
     collection_mode: hide
-    sort_title: "+08_02_apple"
+    sort_title: "+07_02_apple"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   Netflix:
@@ -357,10 +370,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168827
     summary: Netflix original films in your library.
     collection_mode: hide
-    sort_title: "+08_03_netflix"
+    sort_title: "+07_03_netflix"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   Disney+:
@@ -373,10 +386,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168824
     summary: Disney+ original films in your library.
     collection_mode: hide
-    sort_title: "+08_04_disney"
+    sort_title: "+07_04_disney"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
 
@@ -408,7 +421,7 @@ collections:
   #   schedule: weekly(sunday)
 
 
-  ### FRANCHISES
+  ### 08 FRANCHISES
 
   Marvel Cinematic Universe:
     template:
