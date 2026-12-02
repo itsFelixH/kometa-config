@@ -45,6 +45,7 @@ collections:
     sort_title: "+01_02_newmovies"
     visible_library: true
     visible_home: true
+    visible_shared: true
 
   Older Movies Added:
     smart_filter:
@@ -60,6 +61,7 @@ collections:
     sort_title: "+01_03_olderadded"
     visible_library: true
     visible_home: true
+    visible_shared: true
 
   ### RECOMMENDED
 
@@ -75,6 +77,7 @@ collections:
     sort_title: "+02_01_mostwatched"
     visible_library: true
     visible_home: true
+    visible_shared: true
 
   What Should I Watch?:
     smart_filter:
@@ -89,6 +92,7 @@ collections:
     sort_title: "+02_02_whatshould"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: daily
 
   Late Night:
@@ -105,6 +109,7 @@ collections:
     sort_title: "+02_05_latenight"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: daily
 
   Weekend Blockbusters:
@@ -121,6 +126,7 @@ collections:
     sort_title: "+02_03_blockbusters"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(friday)
 
   Date Night:
@@ -138,6 +144,7 @@ collections:
     sort_title: "+02_04_datenight"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(friday)
 
   ### TOP
@@ -172,6 +179,7 @@ collections:
     sort_title: "+04_01_best2020"
     visible_library: true
     visible_home: true
+    visible_shared: true
     limit: 50
     filters:
       label.not: Coming Soon
@@ -193,6 +201,7 @@ collections:
     sort_title: "+04_02_best2010"
     visible_library: true
     visible_home: true
+    visible_shared: true
     limit: 50
     filters:
       label.not: Coming Soon
@@ -214,6 +223,7 @@ collections:
     sort_title: "+05_01_mindbending"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(wednesday)
 
   Easy Watching:
@@ -230,6 +240,7 @@ collections:
     sort_title: "+05_02_easywatching"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: daily
 
   In the Feels:
@@ -246,6 +257,7 @@ collections:
     sort_title: "+05_03_inthefeels"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(sunday)
 
   ### GENRE
@@ -333,6 +345,7 @@ collections:
     sort_title: "+08_02_apple"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(sunday)
 
   Netflix:
@@ -347,6 +360,7 @@ collections:
     sort_title: "+08_03_netflix"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(sunday)
 
   Disney+:
@@ -362,6 +376,7 @@ collections:
     sort_title: "+08_04_disney"
     visible_library: true
     visible_home: true
+    visible_shared: true
     schedule: weekly(sunday)
 
 
