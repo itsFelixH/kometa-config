@@ -12,7 +12,7 @@ templates:
     url_poster: <<poster>>
     tvdb_list_details: <<list>>
     tvdb_show: <<shows>>
-    sort_title: "+10_01_<<collection_name>>"
+    sort_title: "+08_01_<<collection_name>>"
     collection_mode: hide
     collection_order: release
     schedule: weekly(sunday)
@@ -28,7 +28,7 @@ collections:
   # collection[].tag.tag-= edit), so such collections would only ever grow.
   # See scripts/docs/kometa-plex-emoji-collection-removal-bug.md.
 
-  ### ADDED
+  ### 01 NEW (watchable now)
 
   New Episodes:
     smart_filter:
@@ -42,7 +42,7 @@ collections:
     url_poster: https://theposterdb.com/api/assets/213602
     summary: Shows with fresh episodes added in the last 3 months.
     collection_mode: hide
-    sort_title: "+01_02_newepisodes"
+    sort_title: "+01_01_newepisodes"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -59,12 +59,12 @@ collections:
     url_poster: https://theposterdb.com/api/assets/252061
     summary: Older shows recently added to the library.
     collection_mode: hide
-    sort_title: "+01_07_olderadded"
+    sort_title: "+01_04_olderadded"
     visible_library: true
     visible_home: true
     visible_shared: true
 
-  ### RECOMMENDED
+  ### 02 DISCOVER
 
   Most Watched This Week:
     tmdb_trending_weekly: 30
@@ -77,10 +77,10 @@ collections:
     summary: The most popular and trending shows this week across TMDb and IMDb.
     collection_mode: hide
     collection_order: random
-    sort_title: "+02_01_mostwatched"
+    sort_title: "+02_02_mostwatched"
+    visible_library: true
     visible_home: true
     visible_shared: true
-    visible_library: true
 
   What Should I Watch?:
     smart_filter:
@@ -93,7 +93,7 @@ collections:
     builder_level: show
     summary: Can't decide? Here are 20 random well-rated picks you haven't seen yet. Refreshes daily.
     collection_mode: hide
-    sort_title: "+02_02_whatshould"
+    sort_title: "+02_01_whatshould"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -148,7 +148,10 @@ collections:
     visible_home: true
     visible_shared: true
 
-  ### DECADES
+  ### 03 COMING SOON (not yet available)
+  #    Coming Soon is defined by UMTK (~/UMTK/config/config.yml);
+  #    Upcoming Seasons and Returning Shows by TSSK (~/UMTK/config/tssk_config.yml).
+  ### 04 PRESTIGE
 
   Best of the 2020s:
     imdb_search:
@@ -169,8 +172,8 @@ collections:
     collection_order: custom
     sort_title: "+04_01_best2020"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   Best of the 2010s:
@@ -192,11 +195,11 @@ collections:
     collection_order: custom
     sort_title: "+04_02_best2010"
     visible_library: true
-    visible_home: true
-    visible_shared: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
-  ### GENRE
+  ### 05 GENRE
 
   Documentary:
     plex_search:
@@ -207,9 +210,11 @@ collections:
     url_poster: https://theposterdb.com/api/assets/224334
     summary: Non-fiction series. True stories, nature, history, and more.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+06_01_documentary"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+05_01_documentary"
     schedule: weekly(sunday)
 
   Animation:
@@ -221,12 +226,14 @@ collections:
     url_poster: https://theposterdb.com/api/assets/224330
     summary: Animated series for all ages.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+06_02_animation"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+05_02_animation"
     schedule: weekly(sunday)
 
-  ### LANGUAGES
+  ### 06 LANGUAGES
 
   Español:
     plex_all: true
@@ -237,9 +244,11 @@ collections:
     url_poster: https://theposterdb.com/api/assets/217291
     summary: Shows with Spanish audio available.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+07_01_spanish"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+06_01_spanish"
     schedule: weekly(sunday)
   
   Deutsch:
@@ -251,12 +260,14 @@ collections:
     url_poster: https://theposterdb.com/api/assets/217255
     summary: Shows with German audio available.
     collection_mode: hide
-    collection_order: random
-    sort_title: "+07_02_german"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: random
+    sort_title: "+06_02_german"
     schedule: weekly(sunday)
 
-  ### STUDIOS
+  ### 07 STUDIOS
 
   Apple TV+:
     smart_filter:
@@ -267,10 +278,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168823
     summary: Apple TV+ originals and exclusives.
     collection_mode: hide
-    sort_title: "+08_01_apple"
-    visible_home: true
-    visible_shared: true
+    sort_title: "+07_01_apple"
     visible_library: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   HBO:
@@ -283,10 +294,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168825
     summary: HBO originals and Max exclusives.
     collection_mode: hide
-    sort_title: "+08_02_hbo"
-    visible_home: true
-    visible_shared: true
+    sort_title: "+07_02_hbo"
     visible_library: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   Netflix:
@@ -298,10 +309,10 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168827
     summary: Netflix original series in your library.
     collection_mode: hide
-    sort_title: "+08_03_netflix"
-    visible_home: true
-    visible_shared: true
+    sort_title: "+07_03_netflix"
     visible_library: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
   Disney+:
@@ -313,13 +324,13 @@ collections:
     url_poster: https://theposterdb.com/api/assets/168824
     summary: Disney+ original series in your library.
     collection_mode: hide
-    sort_title: "+08_04_disney"
-    visible_home: true
-    visible_shared: true
+    sort_title: "+07_04_disney"
     visible_library: true
+    visible_home: false
+    visible_shared: false
     schedule: weekly(sunday)
 
-  ### SHOW TYPES
+  ### 08 FORMATS
 
   Miniseries:
     plex_all: true
@@ -329,9 +340,11 @@ collections:
     builder_level: show
     summary: Complete stories told in a limited number of episodes. No second season needed.
     collection_mode: hide
-    collection_order: release
-    sort_title: "+09_01_miniseries"
     visible_library: true
+    visible_home: false
+    visible_shared: false
+    collection_order: release
+    sort_title: "+08_02_miniseries"
     item_label: miniserie
     schedule: weekly(sunday)
 
@@ -354,7 +367,7 @@ collections:
   #   schedule: weekly(sunday)
 
 
-  ### FRANCHISES
+  ### 08 FRANCHISES
 
   Marvel Cinematic Universe:
     template:
