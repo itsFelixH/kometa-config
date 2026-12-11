@@ -113,17 +113,19 @@ collections:
     visible_shared: true
     schedule: weekly(sunday)
 
-  Short Episodes:
+  Comfort Comedy:
     smart_filter:
       sort_by: random
       all:
+        genre: Comedy
+        audience_rating.gte: 7
         unplayed_episodes: true
         label.not: Coming Soon
       limit: 20
     builder_level: show
-    summary: Shows with episodes under 35 minutes. Perfect for lunch breaks or before bed.
+    summary: Well-rated comedies you have not started yet. Half-hour comfort viewing.
     collection_mode: hide
-    sort_title: "+03_02_shortepisodes"
+    sort_title: "+03_02_comfortcomedy"
     visible_library: true
     visible_home: true
     visible_shared: true
@@ -226,6 +228,22 @@ collections:
     collection_order: random
     sort_title: "+05_02_animation"
     schedule: weekly(sunday)
+
+  British TV:
+    smart_filter:
+      sort_by: random
+      all:
+        country: United Kingdom
+        label.not: Coming Soon
+      limit: 25
+    builder_level: show
+    summary: Series from the UK. BBC, ITV, Channel 4 and more.
+    collection_mode: hide
+    sort_title: "+05_03_britishtv"
+    visible_library: true
+    visible_home: false
+    visible_shared: false
+    schedule: weekly(tuesday)
 
   ### 06 LANGUAGES
 
