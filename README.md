@@ -88,7 +88,9 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 ## Collection Rules & Features
 
 ### Movies (`movies.yml`)
-- **Studio & Network**: Disney, Pixar, Marvel, DC, Studio Ghibli, DreamWorks, A24, Apple TV+, Netflix, etc.
+- **Studio & Network**: Disney, Pixar, Marvel, DC, Studio Ghibli, DreamWorks, A24, etc.
+- **Streaming Hubs**: `Disney+` is a `smart_filter` over the two Disney studio tags. `Netflix` cannot be — Plex stores a movie production company (not its streaming platform) in `studio`, so only 1 of 456 films carried `studio: Netflix` while 85 are on Netflix DE. It is built with `tmdb_discover` (`with_watch_providers: 8`, `watch_region: DE`, `limit: 3000` = the full result set; ~14 min, Sunday-only schedule).
+- **Genre Gotcha**: comma-separated genres inside `all:` are ANDed by Plex — `genre: Science Fiction, Thriller, Mystery` matched 3 of 456 films (0 once `unplayed` + `audience_rating.gte` were applied), so `Mind-Bending` wraps them in `any:` for a union (17 films).
 - **Franchise & Universe**: MCU Phase order, Star Wars, Harry Potter, Middle-earth, Alien/Predator, James Bond.
 - **Decades**: 80s, 90s, 2000s, 2010s, 2020s smart collections.
 - **Dynamic Charts**: Top rated, award winners, and trending lists via MDBList & IMDb.
