@@ -451,6 +451,35 @@ collections:
 
   ### 08 FRANCHISES
 
+  # Scope rule (2026-12-11): only franchises with more than 7 owned movies are enabled. Measured
+  # from the library's own TMDB guids (456 movies, all resolved): Fast & Furious 11, Star Wars 11
+  # (9 saga + Rogue One + Solo), DC Universe 13, Wizarding World 11 (8 Potter + 3 Beasts),
+  # Mission: Impossible 8, Marvel Cinematic Universe 39 (IMDb list - TMDB has no MCU collection).
+  # Franchises carry no visible_* keys, exactly like MCU: they show up in the library's Collections
+  # grid only, so they never add a Home/Recommended hub row and the hub band stays untouched.
+
+  DC Universe:
+    # The IMDb list is a live DC-universe list: it carries the DCEU films (2013-2023) plus
+    # Superman (2025) and Supergirl (2026) from James Gunn's DCU, so the collection is named
+    # "DC Universe" rather than "DC Extended Universe" - a hardcoded DCU blocklist would rot.
+    template:
+      { name: franchise, poster: https://theposterdb.com/api/assets/517107 }
+    imdb_list: https://www.imdb.com/list/ls046609392/
+    filters:
+      label.not: Coming Soon
+    summary: Every DC universe film in the library, DCEU and DCU, in release order.
+
+  Fast & Furious Collection:
+    template:
+      {
+        name: franchise,
+        collection: 9485,
+        poster: https://api.mediux.pro/assets/26a25f6f-b296-4380-8d72-ebaaa1b42982,
+      }
+    filters:
+      label.not: Coming Soon
+    summary: Dominic Toretto and family. Cars, heists and physics-defying stunts.
+
   Marvel Cinematic Universe:
     template:
       {
@@ -460,83 +489,45 @@ collections:
     imdb_list: https://www.imdb.com/list/ls505369170/
     filters:
       label.not: Coming Soon
+    summary: Every film in the Marvel Cinematic Universe, in release order.
 
-  # Batman Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 948485,
-  #       poster: https://theposterdb.com/api/assets/511486,
-  #     }
+  "Mission: Impossible Collection":
+    template:
+      { name: franchise, collection: 87359 }
+    filters:
+      label.not: Coming Soon
+    summary: Ethan Hunt's IMF missions, in release order.
 
-  # Blade Runner Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 422837,
-  #       poster: https://theposterdb.com/api/assets/6081,
-  #     }
+  Star Wars Collection:
+    template:
+      {
+        name: franchise,
+        collection: 10,
+        movies: "348350, 330459",
+        poster: https://api.mediux.pro/assets/1dfb8c09-86f1-4119-b85e-5dddb1fa2aa4,
+      }
+    filters:
+      label.not: Coming Soon
+    summary: The Skywalker saga plus Rogue One and Solo.
 
-  # Dark Knight Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 263,
-  #       poster: https://api.mediux.pro/assets/3060365a-13b1-4e7e-b4bd-d2b9947149de,
-  #     }
+  Wizarding World:
+    template:
+      {
+        name: franchise,
+        collection: "1241, 435259",
+        poster: https://theposterdb.com/api/assets/528783,
+      }
+    filters:
+      label.not: Coming Soon
+    summary: Harry Potter and Fantastic Beasts, in release order.
 
-  # DC Extended Universe:
-  #   template:
-  #     { name: franchise, poster: https://theposterdb.com/api/assets/517107 }
-  #   imdb_list: https://www.imdb.com/list/ls046609392/
-  #   summary: The DC Extended Universe is a shared universe from Warner Bros and DC.
+  # --- Below the 8-movie threshold, disabled until the library grows ---
+  # 7 owned: Jurassic Park (328)
+  # 5 owned: Die Hard (1570), Indiana Jones (84), James Bond (645), Transformers (8650),
+  #          The Avengers (86311)
+  # 4 owned: John Wick (404609), The Matrix (2344), Shrek (2150), Despicable Me (86066),
+  #          Kung Fu Panda (77816), Spider-Man MCU (531241), Captain America (131295),
+  #          Thor (131296), Starship Troopers (10522), 28 Days/Weeks/Years Later (1565)
+  # 3 or fewer: Middle-earth (119 + 121938), Dune (726871), Batman (948485),
+  #          The Dark Knight (263), Blade Runner (422837), Monsterverse (2 owned)
 
-  # Dune Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 726871,
-  #       poster: https://api.mediux.pro/assets/6dbeea9d-08ea-4836-92e0-b2496d22bfd5,
-  #     }
-
-  # Fast & Furious Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 9485,
-  #       poster: https://api.mediux.pro/assets/26a25f6f-b296-4380-8d72-ebaaa1b42982,
-  #     }
-
-  # John Wick Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 404609,
-  #       poster: https://api.mediux.pro/assets/eb090fce-9135-4831-918c-062647ee45fc,
-  #     }
-
-  # Middle-earth Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: "119, 121938",
-  #       poster: https://api.mediux.pro/assets/0e957d39-59c6-4419-871b-fb250dc5ed77,
-  #     }
-
-  # Star Wars Collection:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       collection: 10,
-  #       movies: "348350, 330459",
-  #       poster: https://api.mediux.pro/assets/1dfb8c09-86f1-4119-b85e-5dddb1fa2aa4,
-  #     }
-
-  # Wizarding World:
-  #   template:
-  #     {
-  #       name: franchise,
-  #       movies: 899082,
-  #       poster: https://theposterdb.com/api/assets/528783,
-  #     }
-  #   imdb_list: https://www.imdb.com/list/ls060991914/
