@@ -90,6 +90,22 @@ collections:
     visible_shared: true
     schedule: daily
 
+  Comfort Rewatch:
+    smart_filter:
+      sort_by: random
+      all:
+        plays.gte: 1
+        audience_rating.gte: 8
+        label.not: Coming Soon
+      limit: 25
+    summary: Films you have already seen and rated highly. Zero-risk comfort viewing.
+    collection_mode: hide
+    sort_title: "+02_03_rewatch"
+    visible_library: true
+    visible_home: false
+    visible_shared: false
+    schedule: weekly(wednesday)
+
   ### 03 DISCOVER
 
   Late Night:
@@ -143,6 +159,24 @@ collections:
     visible_home: true
     visible_shared: true
     schedule: weekly(friday)
+
+  Family Night:
+    smart_filter:
+      sort_by: random
+      all:
+        unplayed: true
+        audience_rating.gte: 6
+        label.not: Coming Soon
+        any:
+          genre: Family, Animation
+      limit: 25
+    summary: Family and animated films for a night in. Something for everyone.
+    collection_mode: hide
+    sort_title: "+03_04_familynight"
+    visible_library: true
+    visible_home: true
+    visible_shared: true
+    schedule: weekly(monday)
 
   ### 04 PRESTIGE
 
