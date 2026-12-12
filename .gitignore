@@ -6,8 +6,10 @@ UUID
 # Runtime logs
 logs/
 
-# Overlays - sourced from remote URLs at runtime, not needed in repo
-overlays/
+# Overlays - images are sourced from remote URLs at runtime; only our own
+# overlay definitions (*.yml) are tracked
+overlays/*
+!overlays/*.yml
 
 # Runtime caches & integrity
 .source-integrity/

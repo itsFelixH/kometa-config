@@ -1,4 +1,4 @@
-﻿<img src="https://kometa.wiki/en/nightly/assets/images/icons/logo-full.png" alt="Kometa" width="500">
+<img src="https://kometa.wiki/en/nightly/assets/images/icons/logo-full.png" alt="Kometa" width="500">
 
 # Kometa Configuration
 
@@ -13,7 +13,7 @@ A curated and battle-tested [Kometa](https://github.com/Kometa-Team/Kometa) (for
 ## Highlights
 
 - **Smart & Dynamic Collections**: Curated studio hubs (Marvel, Disney, A24), franchise timelines, decade retrospectives, and rating charts (MDBList, IMDb).
-- **Overlays**: Status ribbons and banners for TV series (Upcoming, Returning, New Episode, Season Finale) powered by custom typography and [UMTK / TSSK](https://github.com/netplexflix/Upcoming-Movies-TV-Shows-for-Kometa).
+- **Overlays**: Status ribbons and banners for movies and TV series (Upcoming, Returning, New Episode, Season Finale, Recently Added) powered by custom typography and [UMTK / TSSK](https://github.com/netplexflix/Upcoming-Movies-TV-Shows-for-Kometa).
 - **Custom Multi-Part TV Structures**: Dedicated metadata definitions for complex episode/season hierarchies (e.g., `money_heist.yml`).
 - **Artwork & Poster Management**: Integrated with [MediUX](https://mediux.pro/) and [AURA](https://github.com/mediux-team/AURA) for automated high-res poster syncing.
 - **Cross-Library Playlists**: Pre-configured cross-media playlists across Movies and TV Shows.
@@ -74,6 +74,8 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 ├── movies.yml              # Movie collection rules, smart filters & rating charts
 ├── tv.yml                  # TV show collections, networks & franchise definitions
 ├── playlists.yml           # Cross-library playlists
+├── overlays/
+│   └── recently-added-movies.yml  # RECENTLY ADDED badge for movies (14-day window)
 ├── fonts/                  # Custom typography for overlay badges
 │   ├── Avenir_95_Black.ttf
 │   └── Juventus-Fans-Bold.ttf
@@ -100,6 +102,13 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 - **Genre & Category Hubs**: Anime, Miniseries, Documentaries, Reality.
 - **Franchises**: Star Wars, Marvel, Star Trek, Doctor Who.
 - **Status Hubs**: Returning Series, In Production, Ended.
+
+### Recently Added Badges (`overlays/recently-added-movies.yml` + TSSK)
+- **TV Shows**: TSSK writes `TSSK_TV_NEW_SHOW_OVERLAYS.yml` from the `recent_days_new_show` setting in UMTK (currently 14 days) — `plex_all: true` with `filters: {added: 14, label.not: Coming Soon}` and a red 70pt `text(RECENTLY ADDED)`.
+- **Movies**: UMTK has no movie equivalent, so `overlays/recently-added-movies.yml` defines the same badge locally — `#EB3233` backdrop (950×90, bottom, offset 20) plus white `text(RECENTLY ADDED)` at 70pt.
+- **Coming Soon wins**: movies still carrying the UMTK `Coming Soon` label (pre-releases such as *Avengers: Doomsday*, *Dune: Part Three*) keep their red `COMING SOON` / `EXPECTED <date>` frame. Both movie overlays share the `UMTK_backdrop` / `UMTK_text` groups, so a poster can never carry two bottom banners.
+- **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label. Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`.
+- **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown`
 
 ---
 

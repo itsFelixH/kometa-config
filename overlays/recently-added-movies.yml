@@ -1,0 +1,51 @@
+##############################################################
+#              RECENTLY ADDED — MOVIES OVERLAY               #
+##############################################################
+# Mirrors the TSSK "new show" badge that UMTK/TSSK generates for
+# TV shows (TSSK_TV_NEW_SHOW_OVERLAYS.yml -> text(RECENTLY ADDED),
+# 14-day window). UMTK has no movie equivalent, so this file is
+# maintained here instead of inside the UMTK output folder.
+#
+# Rule: every movie added to the library within the last 14 days,
+# except items UMTK still marks as upcoming ("Coming Soon" label) —
+# those keep their red COMING SOON / EXPECTED <date> frame.
+#
+# Keep the 14-day window in sync with UMTK's
+# `recent_days_new_show` (config/config.yml there).
+#
+# Group names match the UMTK movie overlays, so a movie can never
+# carry both an upcoming frame and this badge.
+
+overlays:
+  backdrop_recently_added_movie:
+    plex_all: true
+    filters:
+      added: 14
+      label.not: Coming Soon
+    overlay:
+      back_color: '#EB3233'
+      back_height: 90
+      back_width: 950
+      horizontal_offset: 0
+      vertical_offset: 20
+      horizontal_align: center
+      vertical_align: bottom
+      weight: 50
+      group: UMTK_backdrop
+      name: backdrop
+
+  UMTK_recently_added_movie:
+    plex_all: true
+    filters:
+      added: 14
+      label.not: Coming Soon
+    overlay:
+      font_color: '#FFFFFF'
+      font_size: 70
+      horizontal_offset: 0
+      vertical_offset: 35
+      horizontal_align: center
+      vertical_align: bottom
+      weight: 50
+      group: UMTK_text
+      name: text(RECENTLY ADDED)

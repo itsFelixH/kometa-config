@@ -14,6 +14,8 @@ libraries:
       # Optional: UMTK upcoming overlays if running UMTK
       # - file: /umtk/UMTK_MOVIES_UPCOMING_COLLECTION.yml
     overlay_files:
+      # Repo-managed RECENTLY ADDED badge (14-day window, skips Coming Soon)
+      - file: config/overlays/recently-added-movies.yml
       # Optional: UMTK upcoming overlays
       # - file: /umtk/UMTK_MOVIES_UPCOMING_OVERLAYS.yml
     operations:
