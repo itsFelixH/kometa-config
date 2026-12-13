@@ -13,6 +13,9 @@ libraries:
     # never skipped. The later run only re-processes items added in the last day and
     # leaves out-of-scope overlays and collection members alone - keep a daily `full`
     # run for badge expiry, sync-collection pruning and list rebuilds.
+    # The evening run consumes the UMTK/TSSK YMLs, so UMTK must run a second time
+    # (16:00) plus fix-umtk-overlays.sh (16:10) before it - otherwise the per-title
+    # files still describe the previous night's Radarr/Sonarr state.
     schedule:
       - schedule: hourly(16)
         mode: added(1d)
