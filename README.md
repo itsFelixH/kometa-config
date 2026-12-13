@@ -54,7 +54,8 @@ services:
     container_name: kometa
     environment:
       - TZ=Europe/Berlin
-      - KOMETA_TIMES=05:00
+      # Two runs per day: 05:00 full reconcile, 16:30 scoped (see Run Schedule below)
+      - KOMETA_TIMES=05:00,16:30
     volumes:
       - /path/to/kometa-config:/config:rw
     restart: unless-stopped
@@ -64,6 +65,32 @@ To run a one-time execution:
 ```bash
 docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 ```
+
+---
+
+## Run Schedule & Library Modes
+
+`KOMETA_TIMES` starts Kometa twice a day; the per-library `schedule` list decides **what** each of those runs processes. Library schedule modes are evaluated top-down and **the first matching entry wins** — if nothing matches, the whole library is skipped, so every list ends with a `daily -> full` catch-all.
+
+| Run (TZ=Europe/Berlin) | Library mode | What it does |
+|---|---|---|
+| 05:00 | `full` (fallback) | Everything: sync-collection pruning, list rebuilds, badge expiry, out-of-scope overlay removal |
+| 16:30 (`hourly(16)`) | `added(1d)` | Only items added in the last day (in a show library also shows with a new episode) — same-evening badges for media that landed during the day |
+
+```yaml
+  Movies:
+    schedule:
+      - schedule: hourly(16)
+        mode: added(1d)
+      - schedule: daily
+        mode: full
+```
+
+> [!IMPORTANT]
+> Scoped runs are **not** a replacement for the full run. `should_sync_collection()` returns false whenever a scope is active, so collection members are never removed, collection item order is not re-sorted, and out-of-scope items receive no overlay work at all (a `RECENTLY ADDED` badge therefore only disappears on the 05:00 run). Keep the `full` run daily.
+
+- `--mode` / `KOMETA_MODE` overrides the configured mode for a single run, `--ignore-schedules` forces `full`.
+- Because a manual `-r` run between 16:00 and 16:59 hits the `hourly(16)` entry, use `-r -is` (or `-r --mode full`) when you want a complete reconcile by hand.
 
 ---
 
@@ -107,7 +134,7 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 - **TV Shows**: TSSK writes `TSSK_TV_NEW_SHOW_OVERLAYS.yml` from the `recent_days_new_show` setting in UMTK (currently 14 days) — `plex_all: true` with `filters: {added: 14, label.not: Coming Soon}` and a red 70pt `text(RECENTLY ADDED)`.
 - **Movies**: UMTK has no movie equivalent, so `overlays/recently-added-movies.yml` defines the same badge locally — `#EB3233` backdrop (950×90, bottom, offset 20) plus white `text(RECENTLY ADDED)` at 70pt.
 - **Coming Soon wins**: movies still carrying the UMTK `Coming Soon` label (pre-releases such as *Avengers: Doomsday*, *Dune: Part Three*) keep their red `COMING SOON` / `EXPECTED <date>` frame. Both movie overlays share the `UMTK_backdrop` / `UMTK_text` groups, so a poster can never carry two bottom banners.
-- **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label. Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`.
+- **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label. Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`. Note that the 16:30 run is scoped to `added(1d)`, so an expiring badge is cleared by the next 05:00 `full` run, not in the evening.
 - **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown`
 
 ---
