@@ -91,6 +91,7 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 
 - `--mode` / `KOMETA_MODE` overrides the configured mode for a single run, `--ignore-schedules` forces `full`.
 - Because a manual `-r` run between 16:00 and 16:59 hits the `hourly(16)` entry, use `-r -is` (or `-r --mode full`) when you want a complete reconcile by hand.
+- The 16:30 run reads the UMTK/TSSK YMLs that UMTK regenerates at 16:00 (and `fix-umtk-overlays.sh` sanitises at 16:10). Without that second UMTK pass the per-title files — `TSSK_TV_UPCOMING_EPISODE_OVERLAYS.yml`, `UMTK_MOVIES_UPCOMING_OVERLAYS.yml`, the `Coming Soon` labels — would still describe last night's Radarr/Sonarr state, so an episode that downloaded during the day keeps yesterday's `NEXT EPISODE <day>` badge. Only the `added: 14` overlays (`RECENTLY ADDED`) are evaluated live per run and never need UMTK.
 
 ---
 
