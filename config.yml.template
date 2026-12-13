@@ -8,6 +8,16 @@ libraries:
     template_variables:
       language: en
       use_separator: false
+    # Two runs a day when KOMETA_TIMES holds two times (e.g. "05:00,16:30").
+    # First matching entry wins and `daily -> full` is the catch-all, so the library is
+    # never skipped. The later run only re-processes items added in the last day and
+    # leaves out-of-scope overlays and collection members alone - keep a daily `full`
+    # run for badge expiry, sync-collection pruning and list rebuilds.
+    schedule:
+      - schedule: hourly(16)
+        mode: added(1d)
+      - schedule: daily
+        mode: full
     remove_overlays: false
     collection_files:
       - file: config/movies.yml
@@ -37,6 +47,13 @@ libraries:
     template_variables:
       language: en
       use_separator: false
+    # Same split as Movies. On a show library `added(1d)` also selects shows that only
+    # received a new episode in the last day, which refreshes the TSSK episode badges.
+    schedule:
+      - schedule: hourly(16)
+        mode: added(1d)
+      - schedule: daily
+        mode: full
     remove_overlays: false
     collection_files:
       - file: config/tv.yml
