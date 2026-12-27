@@ -22,6 +22,14 @@ libraries:
       - schedule: daily
         mode: full
     remove_overlays: false
+    # Re-compose overlays onto the poster that is currently selected in Plex. AURA
+    # re-applies its MediUX poster on every download and in its daily 04:11 refresh,
+    # which silently replaces Kometa's composite while Kometa keeps reporting
+    # "Overlay Update Not Needed" (it only reacts to overlay definitions, the
+    # `Overlay` label or local assets). `plex` re-reads the live poster first;
+    # Kometa's own uploads carry an EXIF `overlay` tag and are skipped, so the base
+    # is always AURA's latest artwork. Costs one poster upload per overlay item/run.
+    reset_overlays: [plex]
     collection_files:
       - file: config/movies.yml
       # Optional: UMTK upcoming overlays if running UMTK
@@ -58,6 +66,9 @@ libraries:
       - schedule: daily
         mode: full
     remove_overlays: false
+    # Same as Movies: rebuild the overlay on the live Plex poster after AURA has
+    # replaced it, otherwise a re-applied MediUX poster hides the badge.
+    reset_overlays: [plex]
     collection_files:
       - file: config/tv.yml
       # Optional: UMTK/TSSK collections if running UMTK
