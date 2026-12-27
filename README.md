@@ -138,6 +138,26 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 - **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label. Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`. Note that the 16:30 run is scoped to `added(1d)`, so an expiring badge is cleared by the next 05:00 `full` run, not in the evening.
 - **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown`
 
+### Overlay Re-Composition (`reset_overlays: [plex]`)
+AURA and Kometa write the **same** poster. AURA applies its MediUX artwork on every download job and again in its daily 04:11 `Refresh Media Items and Collections`; that silently replaces the poster Kometa composited, while Kometa keeps logging `Overlay Update Not Needed` — its re-render check (`overlay_change_reason()` in `modules/overlays.py`) compares only the overlay definitions/text, the `Overlay` label and local assets, never the poster itself. A clobbered badge therefore stayed missing until UMTK next changed its date text (observed on *Dune: Part Three* and *The Beekeeper 2*, 2 of the 6 UMTK movie placeholders).
+
+Both libraries declare:
+
+```yaml
+    reset_overlays: [plex]
+```
+
+`plex` makes Kometa re-download the poster currently selected in Plex and compose the overlays on top of it. Kometa's own overlay uploads carry an EXIF `overlay` tag and are skipped by `item_posters()`, so the base is always AURA's latest artwork. Cost: one poster upload per overlay-managed item per run (79 items — 6 movies + 73 TV shows — at 05:00 and 16:30; the movie pass took 8 s).
+
+| Setting | Base poster used |
+|---|---|
+| `reset_overlays: [plex]` | the live Plex poster, i.e. AURA's latest artwork — **in use** |
+| `reset_overlays: [tmdb]` | the TMDb poster, discarding AURA's artwork |
+| `reapply_overlays: true` | Kometa's saved base poster, stale once AURA re-applies |
+
+- **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown`
+- **AURA-side alternative** (not used): put the UMTK placeholders on AURA's ignore list so AURA never sets a poster for them.
+
 ---
 
 ## Complementary Tools
