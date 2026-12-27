@@ -503,8 +503,7 @@ collections:
       {
         name: franchise,
         collection: 10,
-        movies: "348350, 330459",
-        poster: https://api.mediux.pro/assets/1dfb8c09-86f1-4119-b85e-5dddb1fa2aa4,
+        movies: "348350, 330459"
       }
     filters:
       label.not: Coming Soon
