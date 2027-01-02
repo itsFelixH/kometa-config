@@ -87,6 +87,8 @@ libraries:
       # - file: /umtk/TSSK_TV_RETURNING_OVERLAYS.yml
       # - file: /umtk/UMTK_TV_UPCOMING_SHOWS_OVERLAYS.yml
       # - file: /umtk/UMTK_TV_NEW_SHOWS_OVERLAYS.yml
+      # Repo-managed RECENTLY ADDED badge for late imports (14-day window, skips Coming Soon)
+      - file: config/overlays/recently-added-tv.yml
     metadata_files:
       - file: config/metadata/tv/money_heist.yml
     operations:
