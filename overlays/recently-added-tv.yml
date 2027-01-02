@@ -1,0 +1,58 @@
+##############################################################
+#               RECENTLY ADDED - TV OVERLAY                 #
+##############################################################
+# Late imports: a show whose content landed in Plex within the
+# last 14 days, but whose premiere is older than UMTK's
+# `recent_days_new_show` window - so the Sonarr-driven
+# UMTK_TV_NEW_SHOWS_OVERLAYS.yml badge never covers it.
+#
+# Rule: every show added to the library within the last 14 days,
+# except items UMTK still marks as upcoming (`Coming Soon` label).
+# UMTK pre-creates placeholder shows weeks ahead of their premiere
+# and labels them `Coming Soon`, so placeholders are never badged
+# here; they get the RECENTLY ADDED badge from UMTK on premiere
+# day instead (S01E01 aired + downloaded within 14 days).
+#
+# TSSK's plex-driven twin (TSSK_TV_NEW_SHOW_OVERLAYS.yml) used to
+# cover exactly this case and was retired 2027-01-02 because it
+# matched 0 items on this stack. This file replaces it, mirroring
+# overlays/recently-added-movies.yml.
+#
+# Keep the 14-day window in sync with `recent_days_new_show` in
+# ~/UMTK/config/config.yml. Group names match the UMTK/TSSK TV
+# overlays (TSSK_backdrop / TSSK_text) and the weight sits one below
+# UMTK's new_show (23), so a show matching both carries one badge.
+
+overlays:
+  backdrop_recently_added_tv:
+    plex_all: true
+    filters:
+      added: 14
+      label.not: Coming Soon
+    overlay:
+      back_color: '#EB3233'
+      back_height: 90
+      back_width: 950
+      horizontal_offset: 0
+      vertical_offset: 20
+      horizontal_align: center
+      vertical_align: bottom
+      weight: 22
+      group: TSSK_backdrop
+      name: backdrop
+
+  UMTK_recently_added_tv:
+    plex_all: true
+    filters:
+      added: 14
+      label.not: Coming Soon
+    overlay:
+      font_color: '#FFFFFF'
+      font_size: 70
+      horizontal_offset: 0
+      vertical_offset: 35
+      horizontal_align: center
+      vertical_align: bottom
+      weight: 22
+      group: TSSK_text
+      name: text(RECENTLY ADDED)
