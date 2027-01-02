@@ -103,7 +103,8 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 ├── tv.yml                  # TV show collections, networks & franchise definitions
 ├── playlists.yml           # Cross-library playlists
 ├── overlays/
-│   └── recently-added-movies.yml  # RECENTLY ADDED badge for movies (14-day window)
+│   ├── recently-added-movies.yml  # RECENTLY ADDED badge for movies (14-day window)
+│   └── recently-added-tv.yml      # RECENTLY ADDED badge for TV late imports (14-day window)
 ├── fonts/                  # Custom typography for overlay badges
 │   ├── Avenir_95_Black.ttf
 │   └── Juventus-Fans-Bold.ttf
@@ -131,12 +132,14 @@ docker run --rm -it -v "$(pwd):/config" kometateam/kometa:nightly --run
 - **Franchises**: Star Wars, Marvel, Star Trek, Doctor Who.
 - **Status Hubs**: Returning Series, In Production, Ended.
 
-### Recently Added Badges (`overlays/recently-added-movies.yml` + TSSK)
-- **TV Shows**: TSSK writes `TSSK_TV_NEW_SHOW_OVERLAYS.yml` from the `recent_days_new_show` setting in UMTK (currently 14 days) — `plex_all: true` with `filters: {added: 14, label.not: Coming Soon}` and a red 70pt `text(RECENTLY ADDED)`.
-- **Movies**: UMTK has no movie equivalent, so `overlays/recently-added-movies.yml` defines the same badge locally — `#EB3233` backdrop (950×90, bottom, offset 20) plus white `text(RECENTLY ADDED)` at 70pt.
-- **Coming Soon wins**: movies still carrying the UMTK `Coming Soon` label (pre-releases such as *Avengers: Doomsday*, *Dune: Part Three*) keep their red `COMING SOON` / `EXPECTED <date>` frame. Both movie overlays share the `UMTK_backdrop` / `UMTK_text` groups, so a poster can never carry two bottom banners.
-- **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label. Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`. Note that the 16:30 run is scoped to `added(1d)`, so an expiring badge is cleared by the next 05:00 `full` run, not in the evening.
-- **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown`
+### Recently Added Badges (`overlays/recently-added-tv.yml` + `overlays/recently-added-movies.yml`)
+Both libraries share one rule - `plex_all: true` with `filters: {added: 14, label.not: Coming Soon}`, a `#EB3233` backdrop (950x90, bottom, offset 20) and white 70pt `text(RECENTLY ADDED)`.
+- **TV Shows, two writers, one bar**: `overlays/recently-added-tv.yml` (weight 22, groups `TSSK_backdrop` / `TSSK_text`) badges **late imports** - a show whose files landed in Plex within the last 14 days although it premiered long before, the case no Sonarr-side rule can see. UMTK's `UMTK_TV_NEW_SHOWS_OVERLAYS.yml` (weight 23, `recent_days_new_show` = 14 d) badges **premieres** (S01E01 aired and downloaded inside the window). Both share their group, so a show matching both still carries a single bar (UMTK wins on weight). TSSK's Plex-driven twin `TSSK_TV_NEW_SHOW_OVERLAYS.yml` (weight 25) matched 0 items on this stack and was retired 2027-01-02 (`process_new_shows: false` in UMTK's `tssk_config.yml`).
+- **Placeholders keep their frame**: UMTK pre-creates placeholder shows weeks before airing and labels them `Coming Soon`, which `label.not` excludes. The `UMTK_TV_UPCOMING_SHOWS` `PREMIERES <date>` frame sits at weight 100 in the same groups, so even a placeholder whose label has not synced yet outranks the weight-22 badge.
+- **Movies**: UMTK has no movie equivalent, so `overlays/recently-added-movies.yml` defines the same badge locally - weight 50 against UMTK's 100/300 coming-soon frames.
+- **Coming Soon wins**: items still carrying the UMTK `Coming Soon` label (movies such as *Avengers: Doomsday*, *Dune: Part Three*) keep their red `COMING SOON` / `EXPECTED <date>` frame, and TV placeholders keep their `PREMIERES <date>` frame. Each library shares its overlay groups (`UMTK_backdrop` / `UMTK_text` for movies, `TSSK_backdrop` / `TSSK_text` for TV), so an item can never carry two banners.
+- **Self-cleaning**: overlays are re-evaluated on every run, so the badge disappears once an item ages out of the window or loses the label - an item that still matches another overlay is re-rendered without it (`Overlay Removed: <name>`), and an item that matches nothing is restored from its backup poster by the `Removing Overlays for the ... Library` pass, which picks up every `Overlay`-labelled item outside the current match set (verified on *Blade Runner 2099*: badged with a 45-day window, clean again at 14 days). Keep the 14-day value in step with `recent_days_new_show` in the UMTK `config/config.yml`. Note that the 16:30 run is scoped to `added(1d)`, so an expiring badge is cleared by the next 05:00 `full` run, not in the evening.
+- **Apply immediately**: `docker exec kometa python3 kometa.py -c /config/config.yml --run --overlays-only --run-libraries Movies --no-countdown` (use `--run-libraries "TV Shows"` for the TV badge)
 
 ### Overlay Re-Composition (`reset_overlays: [plex]`)
 AURA and Kometa write the **same** poster. AURA applies its MediUX artwork on every download job and again in its daily 04:11 `Refresh Media Items and Collections`; that silently replaces the poster Kometa composited, while Kometa keeps logging `Overlay Update Not Needed` — its re-render check (`overlay_change_reason()` in `modules/overlays.py`) compares only the overlay definitions/text, the `Overlay` label and local assets, never the poster itself. A clobbered badge therefore stayed missing until UMTK next changed its date text (observed on *Dune: Part Three* and *The Beekeeper 2*, 2 of the 6 UMTK movie placeholders).
